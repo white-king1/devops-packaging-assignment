@@ -9,6 +9,11 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK', environment: environment });
 });
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port} in ${environment} mode`);
-});
+// Only start the server if this file is run directly (not when imported for testing)
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Server running on port ${port} in ${environment} mode`);
+  });
+}
+
+module.exports = app;

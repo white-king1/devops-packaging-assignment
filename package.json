@@ -1,21 +1,23 @@
 {
   "name": "packaging-assignment",
   "version": "1.0.1",
-  "description": "Software devops enginerring  packaging assignment demonstrating dependency management, SemVer, and environment separation",
+  "description": "Software packaging assignment demonstrating dependency management, SemVer, and environment separation",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "build": "mkdir -p dist && cp -r src package.json package-lock.json dist/"
+    "build": "VERSION=$(node -p \"require('./package.json').version\") && mkdir -p dist && cp -r src package.json package-lock.json dist/ && cd dist && tar -czf ../app-v$VERSION.tar.gz .",
+    "checksum": "cd dist && sha256sum * > checksums.txt && cat checksums.txt",
+    "test": "node --test"
   },
   "keywords": [],
-  "author": "Kelechi Victor Ndubuisi",
+  "author": "Kelechi Victorn Ndubuisi",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.9"
   }
 }

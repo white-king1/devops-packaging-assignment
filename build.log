@@ -1,0 +1,4 @@
+
+> packaging-assignment@1.0.1 build
+> VERSION=$(node -p "require('./package.json').version") && mkdir -p dist && cp -r src package.json package-lock.json dist/ && cd dist && tar -czf ../app-v$VERSION.tar.gz .
+
