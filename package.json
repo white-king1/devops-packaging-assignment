@@ -1,6 +1,6 @@
 {
   "name": "packaging-assignment",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Software devops enginerring  packaging assignment demonstrating dependency management, SemVer, and environment separation",
   "main": "src/app.js",
   "scripts": {
